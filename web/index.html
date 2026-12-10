@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>课堂项目选题助手</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>课堂项目选题助手</h1>
+          <p id="statusText">待输入项目要求</p>
+        </div>
+        <button class="ghost-button" id="resetButton" type="button" title="清空当前内容">
+          <span aria-hidden="true">↺</span>
+          重置
+        </button>
+      </header>
+
+      <section class="workspace">
+        <div class="primary-pane">
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>项目要求</h2>
+              <button class="primary-button" id="analyzeButton" type="button">
+                <span aria-hidden="true">▶</span>
+                生成候选题
+              </button>
+            </div>
+            <textarea
+              id="questionInput"
+              placeholder="例如：我的课程需要做一个 10 分钟课堂展示，两人小组，希望选题有资料、有案例、能体现一定技术含量。"
+            ></textarea>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>候选题</h2>
+              <button class="secondary-button" id="researchButton" type="button" disabled>
+                <span aria-hidden="true">⌕</span>
+                检索资料
+              </button>
+            </div>
+            <div id="candidateList" class="candidate-list empty-state">候选题会显示在这里</div>
+            <label class="field-label" for="finalTopicInput">最终选题</label>
+            <input id="finalTopicInput" type="text" placeholder="选择候选题，或直接输入自己的题目" />
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>最终输出</h2>
+              <button class="primary-button" id="generateButton" type="button" disabled>
+                <span aria-hidden="true">◆</span>
+                生成方案
+              </button>
+            </div>
+            <div class="output-grid">
+              <article>
+                <h3>选题批判</h3>
+                <div id="critiqueOutput" class="text-output muted">等待生成</div>
+              </article>
+              <article>
+                <h3>项目方案</h3>
+                <div id="planOutput" class="text-output muted">等待生成</div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-pane">
+          <section class="panel compact-panel">
+            <h2>需求分析</h2>
+            <div id="requirementOutput" class="text-output muted">等待生成</div>
+          </section>
+
+          <section class="panel compact-panel">
+            <h2>选题分析</h2>
+            <div id="topicOutput" class="text-output muted">等待生成</div>
+          </section>
+
+          <section class="panel compact-panel">
+            <h2>检索资料</h2>
+            <div id="queryOutput" class="query-list"></div>
+            <div id="researchOutput" class="research-list empty-state">资料会显示在这里</div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

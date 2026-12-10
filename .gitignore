@@ -1,0 +1,9 @@
+# secrets
+agents.env
+*.env
+!agents.env.example
+
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
